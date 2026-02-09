@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CollectionsCsharp/CollectionsCsharp.csproj" />
+  <Project Path="LINQ/LINQ.csproj" />
+  <Project Path="OperacoesEmColecoes/OperacoesEmColecoes.csproj" Id="a8dc3939-56cb-4520-a4e7-421f725e5542" />
+</Solution>
