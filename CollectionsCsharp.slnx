@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="AbstraindoAFonteDeDados/AbstraindoAFonteDeDados.csproj" Id="1c0f5c9f-2df6-40da-b839-c2f5e50abd83" />
   <Project Path="CollectionsCsharp/CollectionsCsharp.csproj" />
   <Project Path="LINQ/LINQ.csproj" />
   <Project Path="OperacoesEmColecoes/OperacoesEmColecoes.csproj" Id="a8dc3939-56cb-4520-a4e7-421f725e5542" />

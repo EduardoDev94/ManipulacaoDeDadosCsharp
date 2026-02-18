@@ -17,8 +17,7 @@ quanto aleatório.
 // [X] Remover musica da playlist
 // [X] Tocar uma musica aleatoria da playlist
 // [X] Reordenar musicas segundo alguma logica especifica (ex. duracao)
-// [] Uma playlist nao pode ter musicas repetidas
-// [] Exibir as 10 musicas mais tocadas em todas as playlists (ranking)
+// [X] Uma playlist nao pode ter musicas repetidas
 // [] Player de musica com:
 // [] - Fila de reproducao (para musicas avulsas e/ou playlists)
 // [] - Historico de reproducao
@@ -37,11 +36,21 @@ Playlist playlist1 = new Playlist { Nome = "Rock" };
 playlist1.Add(musica1);
 playlist1.Add(musica2);
 playlist1.Add(musica3);
-playlist1.Add(musica4); 
+playlist1.Add(musica4);
 playlist1.Add(musica5);
 playlist1.Add(musica6);
 
 playlist1.ObterPeloTitulo("Imagine");
+
+
+PlayerDeMusica player = new PlayerDeMusica();
+player.AdicionarNaFila(playlist1);
+player.AdicionarNaFila(musica1);
+
+foreach (var musica in player.Fila())
+{
+    Console.WriteLine($"Tocando: {musica.Titulo} - {musica.Artista}");
+}
 
 void RemoverMusicaPeloTitulo(Playlist playlist, string titulo)
 {
@@ -72,14 +81,15 @@ Console.WriteLine("\nReordenando por artista...");
 playlist1.OrdernarPorArtista();
 exibirPlayList(playlist1);
 
+
 void exibirPlayList(Playlist playlist)
+{
+    Console.WriteLine($"Playlist: {playlist.Nome}");
+    foreach (var musica in playlist)
     {
-        Console.WriteLine($"Playlist: {playlist.Nome}");
-        foreach (var musica in playlist)
-        {
-            Console.WriteLine($"- {musica.Titulo} - {musica.Artista} ({musica.Duracao} segundos)");
-        }
+        Console.WriteLine($"- {musica.Titulo} - {musica.Artista} ({musica.Duracao} segundos)");
     }
+}
 
 class Musica : IComparable
 {
@@ -107,7 +117,8 @@ class Musica : IComparable
 
 class Playlist : ICollection<Musica>
 {
-    private HashSet<Musica> lista = []; // Diferente da Lista, ela não permite itens duplicados
+    private HashSet<Musica> set = []; // Diferente da Lista, ela não permite itens duplicados
+    private List<Musica> lista = [];
     public string? Nome { get; set; }
 
     public int Count => lista.Count;
@@ -115,8 +126,10 @@ class Playlist : ICollection<Musica>
     public bool IsReadOnly => false;
 
     public void Add(Musica item)
-    {    
-        lista.Add(item);
+    {
+
+        if (set.Add(item)) lista.Add(item);
+        else Console.WriteLine($"A música '{item.Titulo}' já está na playlist.");
     }
 
     public Musica? ObterPeloTitulo(string titulo)
@@ -134,7 +147,7 @@ class Playlist : ICollection<Musica>
         var numeroMaximo = lista.Count - 1;
         var indiceAleatorio = new Random().Next(0, numeroMaximo);
         var musicaAleatoria = lista[indiceAleatorio];
-        Console.WriteLine($"Tocando música aleatória: {musicaAleatoria.Titulo} - {musicaAleatoria.Artista}"); 
+        Console.WriteLine($"Tocando música aleatória: {musicaAleatoria.Titulo} - {musicaAleatoria.Artista}");
 
         return lista[indiceAleatorio];
     }
@@ -176,7 +189,7 @@ class Playlist : ICollection<Musica>
 
     public bool Remove(Musica item)
     {
-       return lista.Remove(item);
+        return lista.Remove(item);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
@@ -205,5 +218,39 @@ class PorArtista : IComparer<Musica>
         if (x is null) return -1;
         if (y is null) return 1;
         return x.Artista.CompareTo(y.Artista);
+    }
+}
+
+class PlayerDeMusica
+{
+    private Queue<Musica> fila = [];
+    private Stack<Musica> pilha = [];
+
+    public void AdicionarNaFila(Musica musica)
+    {
+        fila.Enqueue(musica);
+    }
+
+    public void AdicionarNaFila(Playlist playlist)
+    {
+        foreach (var musica in playlist)
+        {
+            AdicionarNaFila(musica);
+        }
+    }
+
+    public Musica? ExibirProximaMusica()
+    {
+        if (fila.Count == 0) return null;
+        return fila.Dequeue(); 
+    }
+
+
+    public IEnumerable<Musica> Fila()
+    {
+        foreach (var musica in fila)
+        {
+            yield return musica;
+        }
     }
 }
