@@ -19,7 +19,7 @@ using var arquivo = new FileStream("musicas.csv", FileMode.Open, FileAccess.Read
 using var stream = new StreamReader(arquivo);
 
 var musicasFiltradas = ObterMusica(stream) // 1º passo: Obter os dados
-    .FiltrarPor( m => m.Artista == "Eminem")// 2º passo: Filtrar os dados
+    .FiltrarPor(m => m.Artista == "Eminem")// 2º passo: Filtrar os dados
     .FiltrarPor(m => m.Duracao >= 400); // 2º passo: Filtrar os dados
 
 
