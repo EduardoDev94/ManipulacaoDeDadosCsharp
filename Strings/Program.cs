@@ -1,20 +1,31 @@
 ﻿using var arquivo = new FileStream("musicas.csv", FileMode.Open, FileAccess.Read);
 using var stream = new StreamReader(arquivo);
 
-var musica = ObterMusicas(stream)
-    .Where(musica => musica.Artista.Equals("COLDPLAY",StringComparison.OrdinalIgnoreCase))
+
+var artista1 = "Eminem";
+var artista2 = "Eminem";
+
+Console.WriteLine(artista1 == artista2);
+Console.WriteLine(ReferenceEquals(artista1, artista2));
+
+void ComparandoStrings ()
+{
+    var musica = ObterMusicas(stream)
+    .Where(musica => musica.Artista.Equals("COLDPLAY", StringComparison.OrdinalIgnoreCase))
     .Take(20);
 
-// métodos que utilizam StringComparison
-"Coldplay".Equals("coldplay", StringComparison.OrdinalIgnoreCase);
-"Coldplay".StartsWith("cold", StringComparison.OrdinalIgnoreCase);
-"Coldplay".EndsWith("coldplay", StringComparison.OrdinalIgnoreCase);
-"Coldplay".IndexOf("coldplay", StringComparison.OrdinalIgnoreCase);
-"Coldplay".Contains("OLD", StringComparison.OrdinalIgnoreCase);
-"Coldplay".Replace("cold", "warm", StringComparison.OrdinalIgnoreCase);
+
+    // métodos que utilizam StringComparison
+    "Coldplay".Equals("coldplay", StringComparison.OrdinalIgnoreCase);
+    "Coldplay".StartsWith("cold", StringComparison.OrdinalIgnoreCase);
+    "Coldplay".EndsWith("coldplay", StringComparison.OrdinalIgnoreCase);
+    "Coldplay".IndexOf("coldplay", StringComparison.OrdinalIgnoreCase);
+    "Coldplay".Contains("OLD", StringComparison.OrdinalIgnoreCase);
+    "Coldplay".Replace("cold", "warm", StringComparison.OrdinalIgnoreCase);
+
+}
 
 
-ExibirMusicaEmTabela(musica);
 
 void ExibirMusicaEmTabela(IEnumerable<Musica> musicas)
 {

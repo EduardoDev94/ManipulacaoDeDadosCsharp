@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="AbstraindoAFonteDeDados/AbstraindoAFonteDeDados.csproj" Id="1c0f5c9f-2df6-40da-b839-c2f5e50abd83" />
   <Project Path="CollectionsCsharp/CollectionsCsharp.csproj" />
+  <Project Path="ExpressoesRegulares/ExpressoesRegulares.csproj" Id="cc8bdaff-9a1d-4fb0-89d0-60517a20cfb2" />
   <Project Path="LINQ/LINQ.csproj" />
   <Project Path="OperacoesEmColecoes/OperacoesEmColecoes.csproj" Id="a8dc3939-56cb-4520-a4e7-421f725e5542" />
   <Project Path="Strings/Strings.csproj" Id="e003df94-35b1-44f1-b0db-a45fd86269e4" />
